@@ -1,6 +1,6 @@
 # Using SPLGTCAD from an agent
 
-1. In an isolated environment run `python -m pip install splgtcad`. The matching TorchTCAD solver and weight files are dependencies. If using the GitHub release wheels, install both wheels in one pip command.
+1. In an isolated environment run `python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt`. The matching TorchTCAD solver and weight files are dependencies. This command installs both. For uvx, use the [two-server MCP configuration](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/mcp.github.json).
 2. Begin with `splgtcad capabilities` and `splgtcad smoke --closure balanced`. Expect JSON, exit code zero, three positive currents and all checks true. Default execution is local CPU. The package performs no model download.
 3. Read the [model card](MODEL_CARD.md). The four scalar inputs are `length_nm`, `height_nm`, `underlap_nm` and `workfunction_V`. Width equals 90 nm² divided by height. Do not replace an out-of-range design with clipped inputs. Use the direct solver for a different material, temperature or device family.
 4. Run `splgtcad solve --closure balanced --gate 0 0.35 0.7` for a transfer curve. Select `--closure sweep --drain 0.35 --ac` for the variable-drain operator at 1 MHz. The sign of drain current is positive into the device. `--out` requires a new directory. Verify the resulting directory with `torchtcad verify`.

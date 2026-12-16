@@ -2,9 +2,11 @@
 
 > Positive learned finite-volume coefficients for a bounded silicon GAA family, with TorchTCAD.
 
+- [Versioned installation](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt) with SHA-256 checks. Run `python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt`.
+- [MCP settings for uvx](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/mcp.github.json) use the same wheels and Python 3.12.
+- [BibTeX entry](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/CITATION.bib) and [CFF](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/CITATION.cff) are also available from the CLI.
 - [Agent instructions](https://github.com/hyoseokp/SPLGTCAD/blob/main/AGENTS.md)
 - [Quick start](https://github.com/hyoseokp/SPLGTCAD)
-- [PyPI distribution](https://pypi.org/project/splgtcad/)
 - [Supported inputs and model digests](https://github.com/hyoseokp/SPLGTCAD/blob/main/MODEL_CARD.md)
 - [Validation and fitting](https://github.com/hyoseokp/SPLGTCAD/blob/main/docs/REPRODUCE.md)
 - [Cite the software](https://github.com/hyoseokp/SPLGTCAD/blob/main/CITATION.cff)

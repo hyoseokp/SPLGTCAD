@@ -1,7 +1,7 @@
 # SPLGTCAD
 
 [![Check installed packages](https://github.com/hyoseokp/SPLGTCAD/actions/workflows/test.yml/badge.svg)](https://github.com/hyoseokp/SPLGTCAD/actions/workflows/test.yml)
-[PyPI](https://pypi.org/project/splgtcad/) · [Releases](https://github.com/hyoseokp/SPLGTCAD/releases) · [Agent guide](AGENTS.md) · [MCP](docs/AGENT_QUICKSTART.md) · [Model card](MODEL_CARD.md) · [Citation](CITATION.cff)
+[Install](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt) · [Releases](https://github.com/hyoseokp/SPLGTCAD/releases) · [Agent guide](AGENTS.md) · [MCP](docs/AGENT_QUICKSTART.md) · [Model card](MODEL_CARD.md) · [Citation](CITATION.cff)
 
 **SPLGTCAD** predicts bounded corrections to a coarse semiconductor mesh and solves the resulting drift–diffusion equations. One face contributes opposite fluxes to its two neighbors. The corrections remain fixed across voltage steps. Compare a corrected result and the uncorrected grid against a direct, denser calculation before using the design.
 
@@ -9,8 +9,10 @@
 
 ## Start on CPU
 
+Use a clean Python 3.10 or later environment. This command checks the SHA-256 of each project wheel. It resolves third-party dependencies with pip.
+
 ~~~console
-python -m pip install splgtcad
+python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt
 splgtcad capabilities
 splgtcad smoke --closure balanced
 splgtcad solve --closure balanced --gate 0 0.35 0.7
@@ -18,11 +20,9 @@ splgtcad check --closure balanced
 splgtcad cite --format bibtex
 ~~~
 
-This installs the [matching TorchTCAD engine](https://github.com/hyoseokp/TorchTCAD) and its shared weight registry. No training, external model service or GPU is needed. An alternative installation from the two GitHub release wheels is available.
+This installs the [matching TorchTCAD engine](https://github.com/hyoseokp/TorchTCAD) and its shared weight registry. No training, external model service or GPU is needed.
 
-~~~console
-python -m pip install https://github.com/hyoseokp/TorchTCAD/releases/download/v0.2.0/torchtcad-0.2.0-py3-none-any.whl https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/splgtcad-0.2.0-py3-none-any.whl
-~~~
+[Download the tested MCP configuration](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/mcp.github.json) for uvx or [read the CLI guide](docs/AGENT_QUICKSTART.md).
 
 ## Python
 
