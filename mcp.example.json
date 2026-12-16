@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "splgtcad": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "splgtcad[mcp]==0.2.0",
+        "splgtcad",
+        "mcp"
+      ]
+    }
+  }
+}

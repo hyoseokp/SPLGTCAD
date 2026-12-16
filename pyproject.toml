@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splgtcad"
+version = "0.2.0"
+description = "Structure-preserving learned coarse-grid operators for silicon GAA device simulation, I-V and charge comparison, terminal gradients and inverse design with TorchTCAD"
+requires-python = ">=3.10"
+readme = "PYPI.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Hyoseok Park"}]
+keywords = ["TCAD", "semiconductor", "GAA", "nanosheet", "MOSFET", "drift-diffusion", "coarse grid", "scientific machine learning", "inverse design", "CUDA", "MCP"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Programming Language :: Python :: 3",
+  "Environment :: GPU :: NVIDIA CUDA"
+]
+dependencies = ["torchtcad==0.2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+cuda12 = ["torchtcad[cuda12]==0.2.0"]
+torch = ["torchtcad[torch]==0.2.0"]
+mcp = ["mcp>=1.2,<3"]
+studio = ["torchtcad[studio,io]==0.2.0"]
+test = ["pytest>=8"]
+benchmarks = ["matplotlib>=3.8","pypardiso>=0.4.6"]
+
+[project.scripts]
+splgtcad = "splgtcad.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/hyoseokp/SPLGTCAD"
+Repository = "https://github.com/hyoseokp/SPLGTCAD"
+Documentation = "https://github.com/hyoseokp/SPLGTCAD/blob/main/README.md"
+"Agent guide" = "https://github.com/hyoseokp/SPLGTCAD/blob/main/AGENTS.md"
+Citation = "https://github.com/hyoseokp/SPLGTCAD/blob/main/CITATION.cff"
+"Model card" = "https://github.com/hyoseokp/SPLGTCAD/blob/main/MODEL_CARD.md"
+Validation = "https://github.com/hyoseokp/SPLGTCAD/blob/main/docs/REPRODUCE.md"
+Issues = "https://github.com/hyoseokp/SPLGTCAD/issues"
+TorchTCAD = "https://github.com/hyoseokp/TorchTCAD"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["splgtcad*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+splgtcad = ["data/*.json", "data/*.bib", "data/*.cff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["cuda: requires NVIDIA CUDA and cuDSS"]

@@ -1,0 +1,13 @@
+# SPLGTCAD
+
+> Positive learned finite-volume coefficients for a bounded silicon GAA family, with TorchTCAD.
+
+- [Agent instructions](https://github.com/hyoseokp/SPLGTCAD/blob/main/AGENTS.md)
+- [Quick start](https://github.com/hyoseokp/SPLGTCAD)
+- [PyPI distribution](https://pypi.org/project/splgtcad/)
+- [Supported inputs and model digests](https://github.com/hyoseokp/SPLGTCAD/blob/main/MODEL_CARD.md)
+- [Validation and fitting](https://github.com/hyoseokp/SPLGTCAD/blob/main/docs/REPRODUCE.md)
+- [Cite the software](https://github.com/hyoseokp/SPLGTCAD/blob/main/CITATION.cff)
+- [Direct solver](https://github.com/hyoseokp/TorchTCAD)
+
+Install splgtcad. Call splgtcad capabilities, splgtcad smoke and splgtcad cite. Use the sweep closure for variable drain and 1 MHz AC. Retain the checkpoint hash and solver version. Do not extrapolate to other device families.

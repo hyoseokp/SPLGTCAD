@@ -120,4 +120,3 @@ jobs:
           python -m pip install --no-cache-dir "splgtcad==${GITHUB_REF_NAME#v}"
           python -m pip check
           splgtcad check --closure balanced
-

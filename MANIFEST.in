@@ -1,0 +1,8 @@
+include mcp.example.json
+include README.md PYPI.md AGENTS.md llms.txt MODEL_CARD.md NOTICES.md CITATION.cff CITATION.bib CHANGELOG.md
+recursive-include docs *.md *.png
+recursive-include benchmarks *.py
+recursive-include tests *.py
+recursive-include src/splgtcad/data *.json *.bib *.cff
+prune validation
+global-exclude *.py[cod] *.nbc *.nbi
