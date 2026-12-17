@@ -2,9 +2,9 @@
 
 > Positive learned finite-volume coefficients for a bounded silicon GAA family, with TorchTCAD.
 
-- [Versioned installation](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt) with SHA-256 checks. Run `python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/install.txt`.
-- [MCP settings for uvx](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/mcp.github.json) use the same wheels and Python 3.12.
-- [BibTeX entry](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/CITATION.bib) and [CFF](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.2.0/CITATION.cff) are also available from the CLI.
+- [Versioned installation](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/install.txt) with SHA-256 checks. Run `python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/install.txt`.
+- [MCP settings for uvx](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/mcp.github.json) use the same wheels and Python 3.12.
+- [BibTeX entry](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/CITATION.bib) and [CFF](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/CITATION.cff) are also available from the CLI.
 - [Agent instructions](https://github.com/hyoseokp/SPLGTCAD/blob/main/AGENTS.md)
 - [Quick start](https://github.com/hyoseokp/SPLGTCAD)
 - [Supported inputs and model digests](https://github.com/hyoseokp/SPLGTCAD/blob/main/MODEL_CARD.md)
@@ -13,3 +13,7 @@
 - [Direct solver](https://github.com/hyoseokp/TorchTCAD)
 
 Install splgtcad. Call splgtcad capabilities, splgtcad smoke and splgtcad cite. Use the sweep closure for variable drain and 1 MHz AC. Retain the checkpoint hash and solver version. Do not extrapolate to other device families.
+
+- [Three-sheet GAA3D](https://github.com/hyoseokp/SPLGTCAD/blob/v0.3.0/docs/STACKDG.md)
+
+The three-sheet action is `splgtcad stack`. Call `splgtcad stack --info`, then `splgtcad stack --coefficients`. The solve_stack MCP tool accepts length_nm, width_nm and height_nm in parameters and returns signed currents and charge. The default stackdg-anchored model uses low-drain numerical controls. Use `--method direct --grid control` for an independent numerical check. For a connected substrate, PTS or gate tunneling, use torchtcad gaa3d. Never silently replace a user's requested body type.

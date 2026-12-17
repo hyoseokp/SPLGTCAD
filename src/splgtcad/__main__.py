@@ -4,10 +4,28 @@ import argparse
 import json
 import sys
 
-from . import Nanosheet, __version__, capabilities, citation, model_card, reference_text
+from . import Nanosheet, __version__, capabilities, citation, model_card, reference_text, stack_card
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "stack":
+        from .stack import stack_cli
+
+        try:
+            return stack_cli(argv[1:])
+        except (
+            RuntimeError,
+            ValueError,
+            OSError,
+            TypeError,
+            KeyError,
+            ArithmeticError,
+            ImportError,
+            IndexError,
+        ) as exc:
+            print(json.dumps(dict(ok=False, error=str(exc))), file=sys.stderr)
+            return 1
     parser = argparse.ArgumentParser(
         prog="splgtcad", description="Learned Si nanosheet operators for TorchTCAD"
     )
@@ -15,6 +33,7 @@ def main(argv=None):
     parser.add_argument(
         "action",
         choices=[
+            "stack",
             "info",
             "capabilities",
             "solve",
@@ -85,7 +104,7 @@ def main(argv=None):
         elif args.action == "capabilities":
             result = capabilities()
         elif args.action == "info":
-            result = model_card()
+            result = dict(**model_card(), stackdg=stack_card())
         elif args.action == "solve":
             r = obj.solve(
                 backend=args.backend,
@@ -124,7 +143,15 @@ def main(argv=None):
             result.setdefault("citation", citation())
         print(json.dumps(result, allow_nan=False, indent=2))
         return 2 if result.get("verified") is False or result.get("ok") is False else 0
-    except (RuntimeError, ValueError, OSError, TypeError, KeyError, ArithmeticError, ImportError) as e:
+    except (
+        RuntimeError,
+        ValueError,
+        OSError,
+        TypeError,
+        KeyError,
+        ArithmeticError,
+        ImportError,
+    ) as e:
         print(json.dumps(dict(ok=False, error=str(e))), file=sys.stderr)
         return 1
 

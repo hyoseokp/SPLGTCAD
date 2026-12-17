@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "Please cite this software version and record the device deck, solver settings and any learned weights."
 type: software
 title: SPLGTCAD
-version: "0.2.0"
-date-released: "2026-12-17"
+version: "0.3.0"
+date-released: "2026-12-18"
 authors:
   - family-names: Park
     given-names: Hyoseok
 repository-code: "https://github.com/hyoseokp/SPLGTCAD"
-url: "https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.2.0"
+url: "https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.3.0"
 license: MIT
 abstract: "Structure-preserving learned coarse-grid operators for silicon nanosheets with TorchTCAD."
 keywords:

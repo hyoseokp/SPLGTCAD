@@ -84,6 +84,25 @@ def inverse_design(
     return result
 
 
+def solve_stack(
+    parameters: dict | None = None,
+    gate_V: list[float] | None = None,
+    drain_V: float = 0.70,
+    closure: Literal["stackdg", "stackdg-anchored"] = "stackdg-anchored",
+    backend: Backend = "cpu",
+) -> dict:
+    """Solve isolated 3-sheet Si on the corrected coarse grid. Length, width and height in nm."""
+    from . import StackDG
+    from torchtcad.device import canonical
+    import json
+
+    if gate_V is not None and not 1 <= len(gate_V) <= 101:
+        raise ValueError("Use 1 to 101 gate samples")
+    obj = StackDG(**(parameters or {}))
+    r = obj.solve(gate_V or [0.0], drain_V, closure=closure, backend=backend)
+    return json.loads(canonical(dict(**r.summary(), citation=citation())))
+
+
 def build():
     try:
         from mcp.server.mcpserver import MCPServer as Server
@@ -94,7 +113,7 @@ def build():
             raise ImportError("Install splgtcad[mcp] to use the stdio server.") from exc
     server = Server(
         "splgtcad",
-        instructions="Read capabilities before solving. Parameter keys are length_nm, height_nm, underlap_nm and workfunction_V. Return the software citation and model digest alongside results. Use a direct TorchTCAD solve outside the admitted family.",
+        instructions="Read capabilities before solving. For solve_stack use length_nm, width_nm, height_nm. For solve_nanosheet use length_nm, height_nm, underlap_nm and workfunction_V. Return the software citation and model digest alongside results. Use a direct TorchTCAD solve outside the admitted family.",
     )
     for f in (
         capabilities,
@@ -102,6 +121,7 @@ def build():
         check,
         coefficients,
         solve_nanosheet,
+        solve_stack,
         compare,
         gradients,
         inverse_design,

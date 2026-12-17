@@ -61,11 +61,7 @@ def test_public_solve_and_audit(tmp_path, capsys):
         == 0
     )
     doc = json.loads(capsys.readouterr().out)
-    assert (
-        doc["citation"] == citation()
-        and doc["ok"]
-        and len(doc["ac"]) == len(doc["points"]) == 3
-    )
+    assert doc["citation"] == citation() and doc["ok"] and len(doc["ac"]) == len(doc["points"]) == 3
     assert verify(folder)["status"] == "accepted"
     assert main(["solve", "--out", str(folder)]) == 1
     assert not json.loads(capsys.readouterr().err)["ok"]
@@ -101,6 +97,7 @@ def test_mcp_real_subprocess():
                     "capabilities",
                     "check",
                     "coefficients",
+                    "solve_stack",
                     "solve_nanosheet",
                     "compare",
                     "gradients",
@@ -117,9 +114,7 @@ def test_mcp_real_subprocess():
 
                 assert await get("citation") == citation()
                 assert (await get("check"))["ok"]
-                args = dict(
-                    gate_V=[0, 0.35, 0.7], drain_V=0.35, closure="sweep", ac_1MHz=True
-                )
+                args = dict(gate_V=[0, 0.35, 0.7], drain_V=0.35, closure="sweep", ac_1MHz=True)
                 result = await get("solve_nanosheet", **args)
                 assert result["ok"] and len(result["points"]) == len(result["ac"]) == 3
 

@@ -19,6 +19,8 @@ from torchtcad.inverse import NAMES, evaluate, structure
 from torchtcad.splg import COARSE, MODEL_NAME, MODELS, RANGES, SHA256, normalized
 
 from .references import links, reference_text
+from .stack import StackDG
+from torchtcad.gaa3d import details as stack_card
 
 
 def citation() -> dict:
@@ -53,6 +55,7 @@ def capabilities() -> dict:
             "refined numerical comparison",
         ],
         model_card=model_card(),
+        stackdg=stack_card(),
         citation=citation(),
     )
 
@@ -240,6 +243,8 @@ def model_card():
 
 __all__ = [
     "Nanosheet",
+    "StackDG",
+    "stack_card",
     "capabilities",
     "citation",
     "model_card",

@@ -2,7 +2,7 @@
 
 [GitHub](https://github.com/hyoseokp/SPLGTCAD) · [Agent instructions](https://github.com/hyoseokp/SPLGTCAD/blob/main/AGENTS.md) · [Model card](https://github.com/hyoseokp/SPLGTCAD/blob/main/MODEL_CARD.md) · [Validation](https://github.com/hyoseokp/SPLGTCAD/blob/main/docs/REPRODUCE.md) · [Cite](https://github.com/hyoseokp/SPLGTCAD/blob/main/CITATION.cff)
 
-**SPLGTCAD** uses geometry-conditioned, positive coefficients in a finite-volume semiconductor solver. Each face contributes equal and opposite flux to adjacent control volumes. The electrical state is solved with the corrected operators on a 270-node mesh.
+**SPLGTCAD** uses geometry-conditioned, positive coefficients in a finite-volume semiconductor solver. Each face contributes equal and opposite flux to adjacent control volumes. The electrical state is solved with the corrected operators on a 270-node single-sheet or 8,759-node three-sheet mesh.
 
 ## Install and verify
 
@@ -27,7 +27,7 @@ print(r.charge("gate").tolist())
 print(citation())
 ```
 
-## Use within the supported family
+## Single-sheet family
 
 One synthetic rectangular Si n-channel nanosheet at 300 K with a grounded source, fixed 90 nm² cross-section, 40 nm extent and 1 nm EOT. The current and balanced models use 0.7 V drain. The sweep model covers 0 to 0.7 V drain and an exploratory 1 MHz AC check. Gate voltages span 0 to 0.7 V. Inspect the exact geometry limits with `splgtcad info` and compare against a direct fine solve before drawing design conclusions.
 
@@ -35,4 +35,17 @@ This is **alpha research software**. The reference curves come from numerical si
 
 ## Citation
 
-Park, Hyoseok (2026). *SPLGTCAD*, version 0.2.0. [Software and citation metadata](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.2.0). For a device study, record the operator name, SHA-256 and the TorchTCAD version.
+Park, Hyoseok (2026). *SPLGTCAD*, version 0.3.0. [Software and citation metadata](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.3.0). For a device study, record the operator name, SHA-256 and the TorchTCAD version.
+
+## Three-sheet DC models
+
+The additional StackDG API provides positive corrections for an isolated three-sheet nFET with electron and hole density gradients. The package includes a geometry-only fit and a nominal low-drain intercept update. Request a direct fine-grid correction or retain the 8,759-node result.
+
+~~~console
+splgtcad stack --info
+splgtcad stack --coefficients
+splgtcad stack --gate 0 0.35 0.7 --drain 0.05 --fields -o stack
+torchtcad export stack --all-points -o stack.html
+~~~
+
+The supported drain voltages are 0.05 V and 0.70 V. See the [StackDG model scope](https://github.com/hyoseokp/SPLGTCAD/blob/v0.3.0/docs/STACKDG.md) for the three geometry coordinates, numerical validation and limitations. Use direct TorchTCAD for a connected substrate and leakage physics.
