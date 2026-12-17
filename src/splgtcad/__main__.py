@@ -4,15 +4,35 @@ import argparse
 import json
 import sys
 
-from . import Nanosheet, __version__, capabilities, citation, model_card, reference_text, stack_card
+from . import (
+    Nanosheet,
+    __version__,
+    capabilities,
+    citation,
+    model_card,
+    reference_text,
+    stack_card,
+)
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "stack":
+    if argv and argv[0] in ("stack", "stack-design"):
         from .stack import stack_cli
 
         try:
+            if argv[0] == "stack-design":
+                from torchtcad.device import dumpable
+                from torchtcad.gaa3d.command import design_arguments, run_design
+
+                cli = argparse.ArgumentParser(
+                    prog="splgtcad stack-design",
+                    description="Constrained StackDG design on the isolated three-sheet device",
+                )
+                design_arguments(cli, learned=True)
+                r = run_design(cli.parse_args(argv[1:]), learned=True, citation=citation())
+                print(json.dumps(r, default=dumpable, allow_nan=False, indent=2))
+                return 0 if r["ok"] else 2
             return stack_cli(argv[1:])
         except (
             RuntimeError,

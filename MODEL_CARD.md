@@ -11,7 +11,7 @@ The isolated three-sheet family uses a different device and grid from the origin
 
 Both use low-drain simulated current and charge. The later intercept fit is exploratory. Training and benchmark examples do not provide a guarantee of manufactured-device accuracy. On the two held-out shapes, the anchored 31-point current MARE was 1.98% to 3.56% across the two drain voltages. Worst OFF deviation was 17.58%. A geometry-only correction sometimes increased high-drain error.
 
-See [the method and controls](https://github.com/hyoseokp/SPLGTCAD/blob/v0.3.0/docs/STACKDG.md).
+See [the method and controls](https://github.com/hyoseokp/SPLGTCAD/blob/v0.4.0/docs/STACKDG.md).
 
 ## Single-sheet GAA
 
@@ -60,3 +60,7 @@ The first network has 20 hidden units. The other two have 24. Training uses 128 
 At zero drain bias, a relative current error is undefined. The sweep metric uses the remaining 1,200 points. All 1,440 points enter gate charge and small-signal comparisons. At 1 MHz the relative L2 errors were 1.92% for Cgg, 2.06% for signed Cgd, 1.08% for gm and 0.446% for gds. The maximum relative current error at nonzero drain bias was 2.69%. Discrete interpolation tests do not establish accuracy at all points in the input interval.
 
 Timing, control devices, held-out partitions, failed checks and hardware are described in the [benchmark guide](docs/REPRODUCE.md). Compare against an uncorrected grid at the same cost. Most of the speed benefit is from fewer mesh points. The learned correction reduces discretization bias. Reference grids themselves have numerical error. All training and evaluation data in this section come from the same classical model family. The public IHP measurements are a separate, planar calibration study.
+
+## Three-sheet sensitivities
+
+The first-order DC adjoint includes geometry-dependent operator corrections at fixed checkpoint weights. It does not train the model, extend the published domain or differentiate changes in mesh connectivity. Inspect the [design study](docs/ADJOINT_RESULTS.md) for transfer to independent direct solutions. A small gradient discrepancy on one grid does not bound mesh or model error.

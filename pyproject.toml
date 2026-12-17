@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splgtcad"
-version = "0.3.0"
+version = "0.4.0"
 description = "Structure-preserving learned coarse-grid operators for silicon GAA device simulation, I-V and charge comparison, terminal gradients and inverse design with TorchTCAD"
 requires-python = ">=3.10"
 readme = "PYPI.md"
@@ -19,13 +19,13 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Environment :: GPU :: NVIDIA CUDA"
 ]
-dependencies = ["torchtcad==0.3.0", "numpy>=1.24"]
+dependencies = ["torchtcad==0.4.0", "numpy>=1.24"]
 
 [project.optional-dependencies]
-cuda12 = ["torchtcad[cuda12]==0.3.0"]
-torch = ["torchtcad[torch]==0.3.0"]
+cuda12 = ["torchtcad[cuda12]==0.4.0"]
+torch = ["torchtcad[torch]==0.4.0"]
 mcp = ["mcp>=1.2,<3"]
-studio = ["torchtcad[studio,io]==0.3.0"]
+studio = ["torchtcad[studio,io]==0.4.0"]
 test = ["pytest>=8"]
 benchmarks = ["matplotlib>=3.8","pypardiso>=0.4.6"]
 

@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.4.0
+
+- Add StackDG.gradients, inverse_design, layer and field_layer for geometry-conditioned corrections on the isolated three-sheet device.
+- Add stack-design and two new MCP tools. Compare initial and selected geometries on finer grids through the matched TorchTCAD 0.4.0 engine.
+- The two published StackDG checkpoints and their training records are unchanged.
+
 ## 0.3.0
 
 - Added StackDG for the isolated three-sheet DG family. The stack CLI and solve_stack MCP tool report model digests and per-sheet currents.

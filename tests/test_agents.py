@@ -6,11 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from torchtcad.results import verify
-
 from splgtcad import Nanosheet, capabilities, citation, engine_version
 from splgtcad.__main__ import main
 from splgtcad.diagnostics import smoke
+from torchtcad.results import verify
 
 
 @pytest.mark.parametrize("closure", ["current", "balanced", "sweep"])
@@ -98,6 +97,8 @@ def test_mcp_real_subprocess():
                     "check",
                     "coefficients",
                     "solve_stack",
+                    "stack_gradients",
+                    "stack_inverse_design",
                     "solve_nanosheet",
                     "compare",
                     "gradients",

@@ -35,7 +35,7 @@ This is **alpha research software**. The reference curves come from numerical si
 
 ## Citation
 
-Park, Hyoseok (2026). *SPLGTCAD*, version 0.3.0. [Software and citation metadata](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.3.0). For a device study, record the operator name, SHA-256 and the TorchTCAD version.
+Park, Hyoseok (2026). *SPLGTCAD*, version 0.4.0. [Software and citation metadata](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.4.0). For a device study, record the operator name, SHA-256 and the TorchTCAD version.
 
 ## Three-sheet DC models
 
@@ -48,4 +48,8 @@ splgtcad stack --gate 0 0.35 0.7 --drain 0.05 --fields -o stack
 torchtcad export stack --all-points -o stack.html
 ~~~
 
-The supported drain voltages are 0.05 V and 0.70 V. See the [StackDG model scope](https://github.com/hyoseokp/SPLGTCAD/blob/v0.3.0/docs/STACKDG.md) for the three geometry coordinates, numerical validation and limitations. Use direct TorchTCAD for a connected substrate and leakage physics.
+The supported drain voltages are 0.05 V and 0.70 V. See the [StackDG model scope](https://github.com/hyoseokp/SPLGTCAD/blob/v0.4.0/docs/STACKDG.md) for the three geometry coordinates, numerical validation and limitations. Use direct TorchTCAD for a connected substrate and leakage physics.
+
+## Three-sheet inverse design
+
+Run `splgtcad stack-design --gradients` for OFF and ON sensitivities. Remove `--gradients` to optimize the gate length, sheet width and thickness. Add `--reference-grid control` to check the initial and final geometries on an independent grid. The [first-order DC guide](https://github.com/hyoseokp/SPLGTCAD/blob/v0.4.0/docs/STACK_DESIGN.md) explains the mesh restrictions and the optional PyTorch adapter.

@@ -92,15 +92,63 @@ def solve_stack(
     backend: Backend = "cpu",
 ) -> dict:
     """Solve isolated 3-sheet Si on the corrected coarse grid. Length, width and height in nm."""
-    from . import StackDG
-    from torchtcad.device import canonical
     import json
+
+    from torchtcad.device import canonical
+
+    from . import StackDG
 
     if gate_V is not None and not 1 <= len(gate_V) <= 101:
         raise ValueError("Use 1 to 101 gate samples")
     obj = StackDG(**(parameters or {}))
     r = obj.solve(gate_V or [0.0], drain_V, closure=closure, backend=backend)
     return json.loads(canonical(dict(**r.summary(), citation=citation())))
+
+
+def stack_gradients(
+    parameters: dict | None = None,
+    variables: list[str] | None = None,
+    gate_V: list[float] | None = None,
+    drain_V: float = 0.70,
+    closure: Literal["stackdg", "stackdg-anchored"] = "stackdg-anchored",
+    backend: Backend = "cpu",
+) -> dict:
+    """Differentiate StackDG DC currents and gate charge. Use shape variables or gate_shift_V."""
+    from torchtcad.gaa3d.agent import slopes
+
+    from . import StackDG
+
+    return slopes(
+        StackDG(**(parameters or {})).structure(),
+        variables,
+        gate_V,
+        drain_V,
+        backend,
+        citation(),
+        closure,
+    )
+
+
+def stack_inverse_design(
+    parameters: dict | None = None,
+    off_fraction: float = 0.70,
+    max_iterations: int = 20,
+    closure: Literal["stackdg", "stackdg-anchored"] = "stackdg-anchored",
+    backend: Backend = "cpu",
+) -> dict:
+    """Search the isolated StackDG family with a fixed silicon area budget at Vd=0.7 V."""
+    from torchtcad.gaa3d.agent import search
+
+    from . import StackDG
+
+    return search(
+        StackDG(**(parameters or {})).structure(),
+        off_fraction,
+        max_iterations,
+        backend,
+        citation(),
+        closure,
+    )
 
 
 def build():
@@ -122,6 +170,8 @@ def build():
         coefficients,
         solve_nanosheet,
         solve_stack,
+        stack_gradients,
+        stack_inverse_design,
         compare,
         gradients,
         inverse_design,

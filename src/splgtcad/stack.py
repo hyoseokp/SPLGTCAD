@@ -45,6 +45,26 @@ class StackDG:
     def coefficients(self, closure="stackdg-anchored"):
         return coefficients(self.structure(), closure)
 
+    def gradients(self, gate_V=(0.0, 0.7), drain_V=0.70, *, closure="stackdg-anchored", **kwargs):
+        """Differentiate the geometry-dependent corrected coarse-grid equations."""
+        return self.structure().gradients(gate_V, drain_V, learned=True, closure=closure, **kwargs)
+
+    def layer(self, **kwargs):
+        """Return an optional PyTorch layer with FP64 geometry inputs."""
+        from torchtcad.torch import GAA3DLayer
+
+        return GAA3DLayer(self.structure(), learned=True, **kwargs)
+
+    def field_layer(self, **kwargs):
+        """Differentiable internal fields and terminal reactions for the isolated stack."""
+        from torchtcad.torch import GAA3DFieldLayer
+
+        return GAA3DFieldLayer(self.structure(), learned=True, **kwargs)
+
+    def inverse_design(self, *, closure="stackdg-anchored", **kwargs):
+        """Run constrained adjoint optimization under the frozen StackDG weights."""
+        return self.structure().inverse_design(learned=True, closure=closure, **kwargs)
+
     def solve(
         self,
         gate_V=(0.0,),

@@ -41,7 +41,7 @@ The control grid has 36,987 vertices and 196,896 elements. The full grid uses 45
 
 ## Family and inputs
 
-This is an isolated silicon nFET with three chamfered sheets, shared contacts, explicit oxide and spacer regions, a grounded isolated handle and 3D density-gradient equations for both carrier types. The direct device generator also supports a connected substrate, a punch-through stopper and leakage. StackDG does not apply to those variants. Run [TorchTCAD GAA3D](https://github.com/hyoseokp/TorchTCAD/blob/v0.3.0/docs/GAA3D.md) for that physics. The legacy Nanosheet class has different geometry and bias limits.
+This is an isolated silicon nFET with three chamfered sheets, shared contacts, explicit oxide and spacer regions, a grounded isolated handle and 3D density-gradient equations for both carrier types. The direct device generator also supports a connected substrate, a punch-through stopper and leakage. StackDG does not apply to those variants. Run [TorchTCAD GAA3D](https://github.com/hyoseokp/TorchTCAD/blob/v0.4.0/docs/GAA3D.md) for that physics. The legacy Nanosheet class has different geometry and bias limits.
 
 | Input | Supported values |
 |---|---|

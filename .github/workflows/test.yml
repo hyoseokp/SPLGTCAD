@@ -39,7 +39,7 @@ jobs:
           import subprocess, sys
           wheel,=Path('dist').glob('*.whl')
           cmd=[sys.executable, '-m','pip','install', str(wheel)+'[test,mcp]']
-          cmd.append('https://github.com/hyoseokp/TorchTCAD/releases/download/v0.3.0/torchtcad-0.3.0-py3-none-any.whl#sha256=d5bb75e91f93f0d89909a06fbc394bd718cd0c6a7f89aee9200842de49f5bc44')
+          cmd.append('https://github.com/hyoseokp/TorchTCAD/releases/download/v0.4.0/torchtcad-0.4.0-py3-none-any.whl#sha256=e98ca99309fbcbc28be16224e99151098edc69a7270de288af9cc3be75ef5dc8')
           subprocess.check_call(cmd)
           PY
       - run: python -m pip check

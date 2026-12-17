@@ -2,7 +2,7 @@
 
 Install the matching release of TorchTCAD and this checkout. Use a separate working directory for new experiments. The commands below run from the repository root. Numerical training uses a fine-grid reference and sensitivities on the coarse grid. No commercial executable or private data is required. Timing claims must state mesh size, bias count, hardware, compiler warm-up and output policy.
 
-The matched low-level implementation and checksummed runtime weights live in [TorchTCAD](https://github.com/hyoseokp/TorchTCAD/blob/v0.3.0/src/torchtcad/splg.py). This repository contains the independent input grids, response-based fitting, validation drivers and Nanosheet API. Keep all versions with your result. Direct and learned comparisons solve different discretizations.
+The matched low-level implementation and checksummed runtime weights live in [TorchTCAD](https://github.com/hyoseokp/TorchTCAD/blob/v0.4.0/src/torchtcad/splg.py). This repository contains the independent input grids, response-based fitting, validation drivers and Nanosheet API. Keep all versions with your result. Direct and learned comparisons solve different discretizations.
 
 ~~~console
 python -m pip install ".[test,benchmarks,cuda12]"
@@ -55,7 +55,7 @@ Each optimization starts at a 20 nm gate, 6 nm thickness, 15 nm width, zero unde
 
 ## Timing and accuracy
 
-The [matched benchmark methodology](https://github.com/hyoseokp/TorchTCAD/blob/v0.3.0/docs/BENCHMARKS.md) describes representative measurements obtained before the packages were split. The weights and numerical algorithms are retained. A benchmark is specific to its machine and problem.
+The [matched benchmark methodology](https://github.com/hyoseokp/TorchTCAD/blob/v0.4.0/docs/BENCHMARKS.md) describes representative measurements obtained before the packages were split. The weights and numerical algorithms are retained. A benchmark is specific to its machine and problem.
 
 ~~~console
 python benchmarks/paired_speed.py --out validation/paired_speed.json

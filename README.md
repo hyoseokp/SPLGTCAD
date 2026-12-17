@@ -1,7 +1,7 @@
 # SPLGTCAD
 
 [![Check installed packages](https://github.com/hyoseokp/SPLGTCAD/actions/workflows/test.yml/badge.svg)](https://github.com/hyoseokp/SPLGTCAD/actions/workflows/test.yml)
-[Install](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/install.txt) · [Releases](https://github.com/hyoseokp/SPLGTCAD/releases) · [Agent guide](AGENTS.md) · [MCP](docs/AGENT_QUICKSTART.md) · [Model card](MODEL_CARD.md) · [Citation](CITATION.cff)
+[Install](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.4.0/install.txt) · [Releases](https://github.com/hyoseokp/SPLGTCAD/releases) · [Agent guide](AGENTS.md) · [MCP](docs/AGENT_QUICKSTART.md) · [Model card](MODEL_CARD.md) · [Citation](CITATION.cff)
 
 **SPLGTCAD** predicts bounded corrections to a coarse semiconductor mesh and solves the resulting drift–diffusion equations. One face contributes opposite fluxes to its two neighbors. The corrections remain fixed across voltage steps. Compare a corrected result and the uncorrected grid against a direct, denser calculation before using the design.
 
@@ -12,7 +12,7 @@
 Use a clean Python 3.10 or later environment. This command checks the SHA-256 of each project wheel. It resolves third-party dependencies with pip.
 
 ~~~console
-python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/install.txt
+python -m pip install -r https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.4.0/install.txt
 splgtcad capabilities
 splgtcad smoke --closure balanced
 splgtcad solve --closure balanced --gate 0 0.35 0.7
@@ -22,7 +22,7 @@ splgtcad cite --format bibtex
 
 This installs the [matching TorchTCAD engine](https://github.com/hyoseokp/TorchTCAD) and its shared weight registry. No training, external model service or GPU is needed.
 
-[Download the tested MCP configuration](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/mcp.github.json) for uvx or [read the CLI guide](docs/AGENT_QUICKSTART.md).
+[Download the tested MCP configuration](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.4.0/mcp.github.json) for uvx or [read the CLI guide](docs/AGENT_QUICKSTART.md).
 
 ## Three-sheet StackDG
 
@@ -50,9 +50,22 @@ At the nominal geometry, the 31-point 0.70 V comparison with a 456,370-node nume
 
 ![StackDG geometry and current paths in a three-sheet DC solve](docs/images/stackdg.png)
 
-[Download the offline StackDG viewer](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.3.0/StackDG.html) and open it locally. The file includes the simulated fields and works without a server.
+[Inspect the refined isolated design in 3D](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.4.0/StackDG.html) and open it locally. The file contains the final direct verification fields and works without a server.
 
-For a connected substrate, punch-through implant or tunneling use the [direct GAA3D solver](https://github.com/hyoseokp/TorchTCAD/blob/v0.3.0/docs/GAA3D.md).
+For a connected substrate, punch-through implant or tunneling use the [direct GAA3D solver](https://github.com/hyoseokp/TorchTCAD/blob/v0.4.0/docs/GAA3D.md).
+
+## Adjoint design of three sheets
+
+The [StackDG design guide](docs/STACK_DESIGN.md) covers first derivatives, PyTorch field losses, optimization and verification with a finer uncorrected mesh. The starting geometry and selected design each have their own direct verification curve.
+
+~~~console
+splgtcad stack-design --gradients -o sensitivity.json
+splgtcad stack-design --backend cuda --reference-grid control -o design.json
+~~~
+
+[Compare designs offline](https://github.com/hyoseokp/SPLGTCAD/releases/download/v0.4.0/AdjointGAA.html) · [Numerical checks and limitations](docs/ADJOINT_RESULTS.md) · [Derivative check](benchmarks/stack_design_check.py)
+
+![Direct 3D sweeps of initial and refined geometries](docs/images/adjoint-curves.png)
 
 ## Python
 
@@ -103,6 +116,6 @@ An inverse run searches the coarse model and re-solves the starting and selected
 
 ## Citation
 
-Park, Hyoseok (2026). *SPLGTCAD*, version 0.3.0. [Software release](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.3.0). Record the operator digest and the TorchTCAD version. The [BibTeX entry](CITATION.bib) and the [CFF record](CITATION.cff) refer to this software. No DOI is assigned.
+Park, Hyoseok (2026). *SPLGTCAD*, version 0.4.0. [Software release](https://github.com/hyoseokp/SPLGTCAD/releases/tag/v0.4.0). Record the operator digest and the TorchTCAD version. The [BibTeX entry](CITATION.bib) and the [CFF record](CITATION.cff) refer to this software. No DOI is assigned.
 
 Alpha research software. See [license](LICENSE) and [notices](NOTICES.md).
