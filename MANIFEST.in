@@ -1,4 +1,4 @@
-include mcp.example.json
+include mcp.example.json solvers.json
 include README.md PYPI.md AGENTS.md llms.txt MODEL_CARD.md NOTICES.md CITATION.cff CITATION.bib CHANGELOG.md
 recursive-include docs *.md *.png
 recursive-include benchmarks *.py *.json
