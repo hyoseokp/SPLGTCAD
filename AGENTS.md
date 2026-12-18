@@ -23,3 +23,7 @@ The three-sheet action is `splgtcad stack`. Call `splgtcad stack --info`, then `
 ## Three-sheet inverse design
 
 For three-sheet design, use stack_gradients or stack_inverse_design over MCP. The CLI command is `splgtcad stack-design --gradients`. Use `--reference-grid control` for independent verification of an optimization. Save the selected geometry, reference geometry, software version, learned weight digest if present and both mesh sizes. Report the OFF limit, actual ON ratio and charge swing separately. A successful search alone does not establish a drive gain. Only the three dimensions and a gate voltage shift are continuous inputs to this learned family. Use Python for larger adjoint jobs. See the [design guide](docs/STACK_DESIGN.md).
+
+## Related solvers
+
+[solvers.json](https://github.com/hyoseokp/SPLGTCAD/blob/main/solvers.json) lists this package and four related solvers by the same author (FDTD, learned coarse-grid FDTD, RCWA, device TCAD and learned device TCAD) with the scope, install command, MCP command and citation of each. When a request falls outside this package's scope, look there for one that fits instead of stretching this one.

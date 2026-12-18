@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- solvers.json lists the five related solvers (TorchFDTD, SPLG-FDTD, SPECTRA-RCWA, TorchTCAD, SPLGTCAD) with scope, install, MCP command and citation; AGENTS.md points to it.
+
 ## 0.4.0
 
 - Add StackDG.gradients, inverse_design, layer and field_layer for geometry-conditioned corrections on the isolated three-sheet device.
